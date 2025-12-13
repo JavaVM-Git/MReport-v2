@@ -397,7 +397,10 @@
         "datasets": [
           {
             "data": [565, 342, 219, 130],
-            "backgroundColor": ["#3498db", "#e74c3c", "#2ecc71", "#f39c12"]
+            "backgroundColor": ["#3498db", "#e74c3c", "#2ecc71", "#f39c12"],
+            "borderColor": "#fff",
+            "borderWidth": 2,
+            "hoverOffset": 15
           }
         ]
       }
@@ -409,23 +412,23 @@
         "datasets": [
           {
             "data": [58.5, 24.3, 12.7, 4.5],
-            "backgroundColor": ["#3498db", "#e74c3c", "#2ecc71", "#f39c12"]
+            "backgroundColor": ["#3498db", "#e74c3c", "#2ecc71", "#f39c12"],
+            "borderColor": "#fff",
+            "borderWidth": 2,
+            "hoverOffset": 15
           }
         ]
       }
     },
     "platformCostChart": {
-      "type": "line",
+      "type": "bar",
       "data": {
         "labels": ["平台A", "平台B", "平台C", "平台D"],
         "datasets": [
           {
             "label": "平台成本",
             "data": [34.5, 28.9, 22.3, 15.8],
-            "borderColor": "#3498db",
-            "backgroundColor": "rgba(52, 152, 219, 0.1)",
-            "tension": 0.1,
-            "borderWidth": 3
+            "backgroundColor": ["#3498db", "#e74c3c", "#2ecc71", "#f39c12"]
           }
         ]
       }
