@@ -486,8 +486,8 @@
 
         <!-- 目录 -->
         <div class="toc">
-            <h2>目录</h2>
-            <ul>
+            <h2>目录 <button class="toggle-btn" onclick="toggleToc()">−</button></h2>
+            <ul class="toc-content">
                 <li><a href="#overview">一、概述</a></li>
                 <li><a href="#in-project">二、灵活用工在项情况</a>
                     <ul>
@@ -1547,6 +1547,21 @@ function toggleSection(sectionId) {
     const section = document.getElementById(sectionId);
     const content = section.querySelector('.section-content');
     const button = section.querySelector('.toggle-btn');
+    
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        button.textContent = '−';
+    } else {
+        content.style.display = 'none';
+        button.textContent = '+';
+    }
+}
+
+// 切换目录的显示/隐藏
+function toggleToc() {
+    const toc = document.querySelector('.toc');
+    const content = toc.querySelector('.toc-content');
+    const button = toc.querySelector('.toggle-btn');
     
     if (content.style.display === 'none') {
         content.style.display = 'block';
