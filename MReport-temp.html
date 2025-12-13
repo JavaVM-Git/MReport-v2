@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵活用工管理月报</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h3 {
+            color: #7f8c8d;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        h4 {
+            color: #95a5a6;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar:hover {
+            background-color: #34495e;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar-menu li {
+            margin-left: 20px;
+        }
+
+        .navbar-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: #3498db;
+        }
+
+        /* 汇报信息样式 */
+        .report-info {
+            background-color: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-info-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+        }
+        
+        .report-info-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .report-info-value {
+            color: #34495e;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* 目录样式 */
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            font-size: 1.5em;
+            border-bottom: none;
+            cursor: default;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin: 10px 0;
+        }
+
+        .toc a {
+            color: #34495e;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .toc a:hover {
+            color: #3498db;
+        }
+
+        /* 折叠/展开按钮 */
+        .toggle-btn {
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 内容部分 */
+        .content-section {
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .content-section.collapsed .section-content {
+            display: none;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* 图表容器样式 */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #f39c12, #e74c3c);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .chart-container:hover {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .chart-container:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* 图表标题样式 */
+        .chart-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+        
+        /* 图表图例样式 */
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+            font-size: 0.9em;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        /* 概述部分样式 */
+        .overview {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .overview-item {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .overview-item strong {
+            color: #2c3e50;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            h3 {
+                font-size: 1.2em;
+            }
+
+            .navbar-menu {
+                display: none;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* 注意事项样式 */
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        /* 可展开的部门表格样式 */
+        .department-table {
+            margin-bottom: 20px;
+        }
+
+        .department-row {
+            cursor: pointer;
+        }
+
+        .department-row:hover {
+            background-color: #e3f2fd;
+        }
+
+        .sub-department {
+            display: none;
+        }
+
+        .sub-department.show {
+            display: table-row;
+        }
+
+        .sub-department td {
+            padding-left: 30px;
+        }
+
+        /* 统计卡片样式 */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .stat-card.primary::before {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), transparent);
+        }
+
+        .stat-card.success::before {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.05), transparent);
+        }
+
+        .stat-card.warning::before {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.05), transparent);
+        }
+
+        .stat-card.danger::before {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.05), transparent);
+        }
+
+        .stat-value {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 15px 0;
+            line-height: 1.2;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-value {
+            transform: scale(1.05);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .stat-card.primary:hover .stat-label {
+            color: #3498db;
+        }
+
+        .stat-card.success:hover .stat-label {
+            color: #2ecc71;
+        }
+
+        .stat-card.warning:hover .stat-label {
+            color: #f39c12;
+        }
+
+        .stat-card.danger:hover .stat-label {
+            color: #e74c3c;
+        }
+
+        /* 不同颜色的统计卡片 */
+        .stat-card.primary {
+            border-left-color: #3498db;
+        }
+        
+        .stat-card.success {
+            border-left-color: #2ecc71;
+        }
+        
+        .stat-card.warning {
+            border-left-color: #f39c12;
+        }
+        
+        .stat-card.danger {
+            border-left-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">灵活用工管理月报</div>
+            <ul class="navbar-menu">
+                <li><a href="#overview">概述</a></li>
+                <li><a href="#in-project">在项情况</a></li>
+                <li><a href="#payment">支付情况</a></li>
+                <li><a href="#platform">平台情况</a></li>
+                <li><a href="#risks">风险与问题</a></li>
+                <li><a href="#plans">工作与计划</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>灵活用工管理月报</h1>
+        
+        <!-- 汇报信息 -->
+        <div class="report-info">
+            <div class="report-info-item">
+                <span class="report-info-label">汇报周期：</span>
+                <span class="report-info-value" id="reportPeriod">2025年10月1日-10月31日</span>
+            </div>
+            <div class="report-info-item">
+                <span class="report-info-label">汇报人：</span>
+                <span class="report-info-value" id="reporter">刘任</span>
+            </div>
+            <div class="report-info-item">
+                <span class="report-info-label">汇报时间：</span>
+                <span class="report-info-value" id="reportDate">2025年12月13日</span>
+            </div>
+        </div>
+
+        <!-- 目录 -->
+        <div class="toc">
+            <h2>目录 <button class="toggle-btn" onclick="toggleToc()">−</button></h2>
+            <ul class="toc-content">
+                <li><a href="#overview">一、概述</a></li>
+                <li><a href="#in-project">二、灵活用工在项情况</a>
+                    <ul>
+                        <li><a href="#department-perspective">2.1 部门角度</a>
+                            <ul>
+                                <li><a href="#in-project-count">2.1.1 在项人数</a></li>
+                                <li><a href="#direct-cost-rate">2.1.2 直接成本率</a></li>
+                                <li><a href="#standard-rate">2.1.3 标准人天单价</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#client-perspective">2.2 客户角度</a></li>
+                    </ul>
+                </li>
+                <li><a href="#payment">三、灵活用工支付情况</a>
+                    <ul>
+                        <li><a href="#payment-count">3.1 支付人数</a></li>
+                        <li><a href="#payment-hours">3.2 支付工时</a></li>
+                        <li><a href="#payment-cost">3.3 支付费用</a></li>
+                        <li><a href="#platform-cost">3.4 平台成本</a></li>
+                    </ul>
+                </li>
+                <li><a href="#platform">四、灵活用工平台情况</a>
+                    <ul>
+                        <li><a href="#platform-count">4.1 平台人数</a></li>
+                        <li><a href="#platform-cost-ratio">4.2 费用占比</a></li>
+                    </ul>
+                </li>
+                <li><a href="#risks">五、灵工风险与问题</a></li>
+                <li><a href="#plans">六、重点工作与计划</a></li>
+            </ul>
+        </div>
+
+        <!-- 一、概述 -->
+        <section id="overview" class="content-section">
+            <h2>一、概述 <button class="toggle-btn" onclick="toggleSection('overview')">−</button></h2>
+            <div class="section-content">
+                <!-- 实时数据统计卡片 -->
+                <div class="stats-cards">
+                    <div class="stat-card primary">
+                        <div class="stat-label">灵工资源库人数总计</div>
+                        <div class="stat-value" id="totalResources">1,256</div>
+                        <div class="stat-label">人</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">当前在项人数</div>
+                        <div class="stat-value" id="currentInProject">892</div>
+                        <div class="stat-label">人</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">平均人天单价</div>
+                        <div class="stat-value" id="averageDailyRate">850</div>
+                        <div class="stat-label">元/天（不含税）</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">直接成本率</div>
+                        <div class="stat-value" id="directCostRate">68.5%</div>
+                        <div class="stat-label">TM项目（不含税）</div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <strong>注：</strong>数据来源于灵活用工人员档案共享表，此数据为实时数据（截至2025年12月13日）。
+                </div>
+
+                <!-- 上月支付数据统计卡片 -->
+                <div class="stats-cards">
+                    <div class="stat-card primary">
+                        <div class="stat-label">10月灵工支付人数</div>
+                        <div class="stat-value" id="paymentCount">758</div>
+                        <div class="stat-label">人</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">涉及项目数</div>
+                        <div class="stat-value" id="projectCount">142</div>
+                        <div class="stat-label">个</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">支付总费用</div>
+                        <div class="stat-value" id="totalPayment">1,256.8</div>
+                        <div class="stat-label">万元</div>
+                    </div>
+                </div>
+                
+                <div class="overview">
+                    <div class="overview-item">
+                        <strong>支付费用明细：</strong>
+                        <ul>
+                            <li>灵工服务费：<span id="serviceFee">1,120.5</span>万元</li>
+                            <li>增值税：<span id="vat">105.2</span>万元</li>
+                            <li>平台服务费：<span id="platformFee">31.1</span>万元</li>
+                        </ul>
+                    </div>
+                    <div class="note">
+                        <strong>注：</strong>支付数据来源于灵活用工人员实际支付服务费情况，此数据为2025年10月定稿情况，当前正在对2025年11月月份服务费进行开票和结算，数据尚未定稿。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 二、灵活用工在项情况 -->
+        <section id="in-project" class="content-section">
+            <h2>二、灵活用工在项情况 <button class="toggle-btn" onclick="toggleSection('in-project')">−</button></h2>
+            <div class="section-content">
+                <!-- 2.1 部门角度 -->
+                <div id="department-perspective">
+                    <h3>2.1 部门角度</h3>
+
+                    <!-- 2.1.1 在项人数 -->
+                    <div id="in-project-count">
+                        <h4>2.1.1 在项人数</h4>
+                        <table class="department-table">
+                            <thead>
+                                <tr>
+                                    <th>业务线</th>
+                                    <th>6月</th>
+                                    <th>7月</th>
+                                    <th>8月</th>
+                                    <th>9月</th>
+                                    <th>10月</th>
+                                    <th>11月</th>
+                                    <th>12月</th>
+                                    <th>环比增长</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inProjectCountTableBody">
+                                <!-- 数据将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+
+                        <div class="chart-container">
+                            <canvas id="inProjectCountChart"></canvas>
+                        </div>
+
+                        <div class="note">
+                            <strong>说明：</strong>表格数据展示了各业务线及子部门的在项人数情况，环比增长为与上月相比的增长率。技术服务线人数占比最大，且增长最快。
+                        </div>
+                    </div>
+
+                    <!-- 2.1.2 直接成本率 -->
+                    <div id="direct-cost-rate">
+                        <h4>2.1.2 直接成本率</h4>
+                        <table class="department-table">
+                            <thead>
+                                <tr>
+                                    <th>业务线</th>
+                                    <th>6月</th>
+                                    <th>7月</th>
+                                    <th>8月</th>
+                                    <th>9月</th>
+                                    <th>10月</th>
+                                    <th>11月</th>
+                                    <th>12月</th>
+                                    <th>环比变化</th>
+                                </tr>
+                            </thead>
+                            <tbody id="directCostRateTableBody">
+                                <!-- 数据将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+
+                        <div class="chart-container">
+                            <canvas id="directCostRateChart"></canvas>
+                        </div>
+
+                        <div class="note">
+                            <strong>说明：</strong>直接成本率为不含税的TM项目成本率，各业务线成本率均呈现下降趋势，整体成本控制效果良好。
+                        </div>
+                    </div>
+
+                    <!-- 2.1.3 标准人天单价 -->
+                    <div id="standard-rate">
+                        <h4>2.1.3 标准人天单价</h4>
+                        <table class="department-table">
+                            <thead>
+                                <tr>
+                                    <th>业务线</th>
+                                    <th>6月</th>
+                                    <th>7月</th>
+                                    <th>8月</th>
+                                    <th>9月</th>
+                                    <th>10月</th>
+                                    <th>11月</th>
+                                    <th>12月</th>
+                                    <th>环比变化</th>
+                                </tr>
+                            </thead>
+                            <tbody id="standardRateTableBody">
+                                <!-- 数据将通过JavaScript动态生成 -->
+                            </tbody>
+                        </table>
+
+                        <div class="chart-container">
+                            <canvas id="standardRateChart"></canvas>
+                        </div>
+
+                        <div class="note">
+                            <strong>说明：</strong>标准人天单价为不含税价格，各业务线单价均有小幅上涨，主要受市场人才成本上升影响。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 客户角度 -->
+                <div id="client-perspective">
+                    <h3>2.2 客户角度</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>客户类型</th>
+                                <th>6月</th>
+                                <th>7月</th>
+                                <th>8月</th>
+                                <th>9月</th>
+                                <th>10月</th>
+                                <th>11月</th>
+                                <th>12月</th>
+                                <th>环比增长</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientPerspectiveTableBody">
+                            <!-- 数据将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+
+                    <div class="chart-container">
+                        <canvas id="clientPerspectiveChart"></canvas>
+                    </div>
+
+                    <div class="note">
+                        <strong>说明：</strong>客户角度数据展示了各行业客户的在项人数情况，金融行业和零售行业增长较快，其他行业有所下降。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 三、灵活用工支付情况 -->
+        <section id="payment" class="content-section">
+            <h2>三、灵活用工支付情况 <button class="toggle-btn" onclick="toggleSection('payment')">−</button></h2>
+            <div class="section-content">
+                <!-- 3.1 支付人数 -->
+                <div id="payment-count">
+                    <h3>3.1 支付人数</h3>
+                    <table class="department-table">
+                        <thead>
+                            <tr>
+                                <th>业务线</th>
+                                <th>6月</th>
+                                <th>7月</th>
+                                <th>8月</th>
+                                <th>9月</th>
+                                <th>10月</th>
+                                <th>11月</th>
+                                <th>12月</th>
+                                <th>环比增长</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentCountTableBody">
+                            <!-- 数据将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+
+                    <div class="chart-container">
+                        <canvas id="paymentCountChart"></canvas>
+                    </div>
+
+                    <div class="note">
+                        <strong>说明：</strong>支付人数为上上月（10月）定稿数据，各业务线支付人数均呈增长趋势，技术服务线增长最为明显。
+                    </div>
+                </div>
+
+                <!-- 3.2 支付工时 -->
+                <div id="payment-hours">
+                    <h3>3.2 支付工时</h3>
+                    <table class="department-table">
+                        <thead>
+                            <tr>
+                                <th>业务线</th>
+                                <th>6月</th>
+                                <th>7月</th>
+                                <th>8月</th>
+                                <th>9月</th>
+                                <th>10月</th>
+                                <th>11月</th>
+                                <th>12月</th>
+                                <th>环比增长</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHoursTableBody">
+                            <!-- 数据将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+
+                    <div class="chart-container">
+                        <canvas id="paymentHoursChart"></canvas>
+                    </div>
+
+                    <div class="note">
+                        <strong>说明：</strong>支付工时为上上月（10月）定稿数据，总工时环比增长9.42%，系统集成部增长最快。
+                    </div>
+                </div>
+
+                <!-- 3.3 支付费用 -->
+                <div id="payment-cost">
+                    <h3>3.3 支付费用</h3>
+                    <table class="department-table">
+                        <thead>
+                            <tr>
+                                <th>业务线</th>
+                                <th>灵工服务费(万元)</th>
+                                <th>增值税(万元)</th>
+                                <th>平台服务费(万元)</th>
+                                <th>总计(万元)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentCostTableBody">
+                            <!-- 数据将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+
+                    <div class="chart-container">
+                        <canvas id="paymentCostChart"></canvas>
+                    </div>
+
+                    <div class="note">
+                        <strong>说明：</strong>支付费用为上上月（10月）定稿数据，技术服务线支付费用占比最大，平台服务费呈增长趋势。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 四、灵活用工平台情况 -->
+        <section id="platform" class="content-section">
+            <h2>四、灵活用工平台情况 <button class="toggle-btn" onclick="toggleSection('platform')">−</button></h2>
+            <div class="section-content">
+                <!-- 4.1 平台人数 -->
+                <div id="platform-count">
+                    <h3>4.1 平台人数</h3>
+                    <div class="chart-container">
+                        <canvas id="platformCountChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="platformCountPieChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 4.2 费用占比 -->
+                <div id="platform-cost-ratio">
+                    <h3>4.2 费用占比</h3>
+                    <div class="chart-container">
+                        <canvas id="platformCostRatioChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="platformCostChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 五、灵工风险与问题 -->
+        <section id="risks" class="content-section">
+            <h2>五、灵工风险与问题 <button class="toggle-btn" onclick="toggleSection('risks')">−</button></h2>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>风险类型</th>
+                            <th>风险描述</th>
+                            <th>影响程度</th>
+                            <th>应对措施</th>
+                            <th>责任人</th>
+                        </tr>
+                    </thead>
+                    <tbody id="risksTableBody">
+                        <!-- 数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+                <div class="note">
+                    <strong>说明：</strong>表格列出了当前灵工管理中存在的主要风险与问题，以及相应的应对措施和责任人。
+                </div>
+            </div>
+        </section>
+
+        <!-- 六、重点工作与计划 -->
+        <section id="plans" class="content-section">
+            <h2>六、重点工作与计划 <button class="toggle-btn" onclick="toggleSection('plans')">−</button></h2>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>工作内容</th>
+                            <th>目标</th>
+                            <th>时间计划</th>
+                            <th>责任人</th>
+                            <th>当前进度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plansTableBody">
+                        <!-- 数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+                <div class="note">
+                    <strong>说明：</strong>表格列出了当前灵工管理的重点工作与计划，以及相应的目标、时间计划、责任人和当前进度。
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 引入Chart.js -->
+    <script src="chart.umd.min.js"></script>
+    <script>
+        // 全局数据变量
+        let reportData = null;
+
+        // 页面加载完成后加载数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+
+        // 加载数据
+        async function loadData() {
+            try {
+                console.log('开始加载数据...');
+                const response = await fetch('data.json');
+                console.log('数据请求成功，状态码:', response.status);
+                if (!response.ok) {
+                    throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
+                }
+                reportData = await response.json();
+                console.log('数据解析成功，reportData类型:', typeof reportData);
+                console.log('reportData内容:', reportData);
+                renderData();
+                console.log('数据渲染完成');
+            } catch (error) {
+                console.error('数据加载失败详细信息:', error);
+                console.error('错误堆栈:', error.stack);
+                alert(`数据加载失败: ${error.message}`);
+            }
+        }
+
+        // 渲染所有数据
+        function renderData() {
+            // 渲染汇报信息
+            renderReportInfo();
+            
+            // 渲染概述部分
+            renderOverview();
+            
+            // 渲染在项情况
+            renderInProject();
+            
+            // 渲染支付情况
+            renderPayment();
+            
+            // 渲染灵工风险与问题
+            renderRisks();
+            
+            // 渲染重点工作与计划
+            renderPlans();
+            
+            // 渲染图表
+            renderCharts();
+        }
+
+        // 渲染汇报信息
+        function renderReportInfo() {
+            document.getElementById('reportPeriod').textContent = reportData.reportInfo.reportPeriod;
+            document.getElementById('reporter').textContent = reportData.reportInfo.reporter;
+            document.getElementById('reportDate').textContent = reportData.reportInfo.reportDate;
+        }
+
+        // 渲染概述部分
+        function renderOverview() {
+            const realTimeStats = reportData.overview.realTimeStats;
+            document.getElementById('totalResources').textContent = realTimeStats.totalResources.toLocaleString();
+            document.getElementById('currentInProject').textContent = realTimeStats.currentInProject.toLocaleString();
+            document.getElementById('averageDailyRate').textContent = realTimeStats.averageDailyRate;
+            document.getElementById('directCostRate').textContent = realTimeStats.directCostRate + '%';
+
+            const paymentStats = reportData.overview.paymentStats;
+            document.getElementById('paymentCount').textContent = paymentStats.paymentCount.toLocaleString();
+            document.getElementById('projectCount').textContent = paymentStats.projectCount.toLocaleString();
+            document.getElementById('totalPayment').textContent = paymentStats.totalPayment;
+
+            const paymentDetails = reportData.overview.paymentDetails;
+            document.getElementById('serviceFee').textContent = paymentDetails.serviceFee;
+            document.getElementById('vat').textContent = paymentDetails.vat;
+            document.getElementById('platformFee').textContent = paymentDetails.platformFee;
+        }
+
+        // 渲染在项情况
+        function renderInProject() {
+            // 渲染在项人数表格
+            renderTable('inProjectCountTableBody', reportData.inProject.departmentPerspective.inProjectCount);
+            
+            // 渲染直接成本率表格
+            renderTable('directCostRateTableBody', reportData.inProject.departmentPerspective.directCostRate);
+            
+            // 渲染标准人天单价表格
+            renderTable('standardRateTableBody', reportData.inProject.departmentPerspective.standardRate);
+            
+            // 渲染客户角度表格
+            renderTable('clientPerspectiveTableBody', reportData.inProject.clientPerspective);
+        }
+
+        // 渲染支付情况
+        function renderPayment() {
+            // 渲染支付人数表格
+            renderTable('paymentCountTableBody', reportData.payment.paymentCount);
+            
+            // 渲染支付工时表格
+            renderTable('paymentHoursTableBody', reportData.payment.paymentHours);
+            
+            // 渲染支付费用表格
+            renderTable('paymentCostTableBody', reportData.payment.paymentCost);
+        }
+        
+        // 渲染灵工风险与问题
+        function renderRisks() {
+            renderTable('risksTableBody', reportData.risks);
+        }
+        
+        // 渲染重点工作与计划
+        function renderPlans() {
+            renderTable('plansTableBody', reportData.plans);
+        }
+
+        // 通用表格渲染函数
+        function renderTable(tableId, tableData) {
+            const tbody = document.getElementById(tableId);
+            tbody.innerHTML = '';
+            
+            tableData.data.forEach(row => {
+                const tr = document.createElement('tr');
+                
+                // 检查是否是子部门行
+                const isSubDepartment = tableId.includes('inProjectCount') || tableId.includes('directCostRate') || tableId.includes('standardRate') || tableId.includes('paymentCount') || tableId.includes('paymentHours') || tableId.includes('paymentCost');
+                
+                
+                if (isSubDepartment) {
+                    // 检查是否是总计行
+                    if (row[0] === '总计') {
+                        tr.innerHTML = row.map(cell => `<th>${cell}</th>`).join('');
+                    } else if (row[0].includes('服务线')) {
+                        // 业务线行
+                        tr.className = 'department-row';
+                        tr.innerHTML = row.map(cell => `<td>${cell}</td>`).join('');
+                        tr.addEventListener('click', function() {
+                            toggleSubDepartment(this);
+                        });
+                    } else {
+                        // 子部门行
+                        tr.className = 'sub-department';
+                        tr.innerHTML = row.map(cell => `<td>${cell}</td>`).join('');
+                    }
+                } else {
+                    // 普通表格行
+                    if (row[0] === '总计') {
+                        tr.innerHTML = row.map(cell => `<th>${cell}</th>`).join('');
+                    } else {
+                        tr.innerHTML = row.map(cell => `<td>${cell}</td>`).join('');
+                    }
+                }
+                
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 渲染图表
+        function renderCharts() {
+            console.log('开始渲染所有图表');
+            console.log('reportData.charts:', reportData.charts);
+            
+            // 渲染各图表
+            const chartIds = [
+                'inProjectCountChart',
+                'directCostRateChart',
+                'standardRateChart',
+                'clientPerspectiveChart',
+                'paymentCountChart',
+                'paymentHoursChart',
+                'paymentCostChart',
+                'platformCountChart',
+                'platformCountPieChart',
+                'platformCostRatioChart',
+                'platformCostChart'
+            ];
+            
+            chartIds.forEach(chartId => {
+                try {
+                    console.log(`\n=== 开始渲染图表: ${chartId} ===`);
+                    renderChart(chartId);
+                    console.log(`=== 图表 ${chartId} 渲染成功 ===`);
+                } catch (error) {
+                    console.error(`=== 图表 ${chartId} 渲染失败 ===`);
+                    console.error(`错误信息:`, error.message);
+                    console.error(`错误堆栈:`, error.stack);
+                }
+            });
+        }
+
+        // 通用图表渲染函数
+        function renderChart(chartId) {
+            console.log(`1. 检查reportData:`, !!reportData);
+            console.log(`2. 检查reportData.charts:`, !!reportData.charts);
+            
+            // 检查reportData和reportData.charts是否存在
+            if (!reportData || !reportData.charts) {
+                throw new Error('reportData或reportData.charts未定义');
+            }
+            
+            const chartConfig = reportData.charts[chartId];
+            console.log(`3. 图表配置 ${chartId}:`, chartConfig);
+            
+            if (!chartConfig) {
+                throw new Error(`未找到图表 ${chartId} 的配置`);
+            }
+            
+            // 检查图表配置是否完整
+            if (!chartConfig.type || !chartConfig.data) {
+                throw new Error(`图表 ${chartId} 配置不完整，缺少type或data`);
+            }
+            
+            const ctx = document.getElementById(chartId);
+            console.log(`4. Canvas元素 ${chartId}:`, ctx);
+            
+            if (!ctx) {
+                throw new Error(`未找到ID为 ${chartId} 的canvas元素`);
+                
+            }
+            
+            const context = ctx.getContext('2d');
+            console.log(`5. 2D上下文 ${chartId}:`, context);
+            
+            if (!context) {
+                throw new Error(`无法获取 ${chartId} 的2D上下文`);
+            }
+            
+            // 检查Chart是否已定义
+            console.log(`6. Chart类型:`, typeof Chart);
+            
+            if (typeof Chart === 'undefined') {
+                throw new Error('Chart未定义，Chart.js可能未加载成功');
+            }
+            
+            // 检查Chart.js版本
+            console.log(`7. Chart.js版本:`, Chart.version);
+            console.log(`8. Chart对象:`, Chart);
+            
+            // 检查图表数据是否完整
+            console.log(`9. 图表数据 ${chartId}:`, chartConfig.data);
+            
+            if (!chartConfig.data.labels || !chartConfig.data.datasets) {
+                throw new Error(`图表 ${chartId} 数据不完整，缺少labels或datasets`);
+            }
+            
+            // 检查datasets格式
+            console.log(`10. 图表数据集 ${chartId}:`, chartConfig.data.datasets);
+            
+            // 确保datasets是数组
+            if (!Array.isArray(chartConfig.data.datasets)) {
+                throw new Error(`图表 ${chartId} datasets不是数组`);
+            }
+            
+            // 确保每个dataset都有data属性
+            const validDatasets = chartConfig.data.datasets.filter(dataset => dataset && dataset.data && Array.isArray(dataset.data));
+            
+            if (validDatasets.length === 0) {
+                throw new Error(`图表 ${chartId} 没有有效的数据集`);
+            }
+            
+            console.log(`11. 有效数据集数量 ${chartId}:`, validDatasets.length);
+            
+            // 图表配置选项
+            let options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 12
+                            },
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#3498db',
+                        borderWidth: 1,
+                        padding: 12,
+                        cornerRadius: 6
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                animation: {
+                    duration: 1000,
+                    easing: 'easeInOutQuart'
+                }
+            };
+
+            // 根据图表类型和ID调整配置
+            console.log(`12. 开始调整图表 ${chartId} 配置`);
+            
+            switch(chartId) {
+                case 'inProjectCountChart':
+                    options.plugins.title.text = '各业务线在项人数趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '人'; };
+                    break;
+                case 'directCostRateChart':
+                    options.plugins.title.text = '各业务线直接成本率趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.beginAtZero = false;
+                    options.scales.y.min = 60;
+                    options.scales.y.max = 75;
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '%'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '%';
+                    };
+                    break;
+                case 'standardRateChart':
+                    options.plugins.title.text = '各业务线标准人天单价趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '元'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '元/天';
+                    };
+                    break;
+                case 'clientPerspectiveChart':
+                    options.plugins.title.text = '各行业客户在项人数趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '人'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '人';
+                    };
+                    break;
+                case 'paymentCountChart':
+                    options.plugins.title.text = '各业务线支付人数趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '人'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '人';
+                    };
+                    break;
+                case 'paymentHoursChart':
+                    options.plugins.title.text = '各业务线支付工时趋势';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '小时'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '小时';
+                    };
+                    break;
+                case 'paymentCostChart':
+                    options.plugins.title.text = '各业务线支付费用明细';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '万元'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '万元';
+                    };
+                    break;
+                case 'platformCountChart':
+                    options.plugins.title.text = '各平台灵工人数分布';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '人'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '人';
+                    };
+                    break;
+                case 'platformCountPieChart':
+                    options.plugins.title.text = '各平台灵工人数占比';
+                    options.plugins.legend.position = 'right';
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = ((context.parsed / total) * 100).toFixed(1);
+                        return context.label + ': ' + context.parsed + '人 (' + percentage + '%)';
+                    };
+                    break;
+                case 'platformCostRatioChart':
+                    options.plugins.title.text = '各平台费用占比';
+                    options.plugins.legend.position = 'right';
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.label + ': ' + context.parsed + '%';
+                    };
+                    break;
+                case 'platformCostChart':
+                    options.plugins.title.text = '各平台成本对比';
+                    options.scales.y = options.scales.y || {};
+                    options.scales.y.ticks = options.scales.y.ticks || {};
+                    options.scales.y.ticks.callback = function(value) { return value + '万元'; };
+                    options.plugins.tooltip.callbacks = options.plugins.tooltip.callbacks || {};
+                    options.plugins.tooltip.callbacks.label = function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y + '万元';
+                    };
+                    break;
+            }
+
+            // 对于饼图和环形图，移除不需要的配置
+            console.log(`13. 图表类型 ${chartId}:`, chartConfig.type);
+            
+            if (chartConfig.type === 'pie' || chartConfig.type === 'doughnut') {
+                console.log(`14. 移除饼图/环形图的scales配置`);
+                delete options.scales;
+            }
+            
+            console.log(`15. 最终图表配置 ${chartId}:`, options);
+
+            try {
+                // 创建图表
+                console.log(`16. 开始创建图表 ${chartId}`);
+                
+                const chart = new Chart(context, {
+                    type: chartConfig.type,
+                    data: chartConfig.data,
+                    options: options
+                });
+                
+                console.log(`17. 图表 ${chartId} 创建成功:`, chart);
+                console.log(`18. 图表实例类型:`, typeof chart);
+            } catch (chartError) {
+                console.error(`19. 图表 ${chartId} 创建失败:`, chartError);
+                console.error(`20. 错误类型:`, typeof chartError);
+                console.error(`21. 错误堆栈:`, chartError.stack);
+                throw chartError;
+            }
+        }
+
+        // 折叠/展开目录
+        function toggleToc() {
+            const tocContent = document.querySelector('.toc-content');
+            const toggleBtn = document.querySelector('.toc .toggle-btn');
+            if (tocContent.style.display === 'none') {
+                tocContent.style.display = 'block';
+                toggleBtn.textContent = '−';
+            } else {
+                tocContent.style.display = 'none';
+                toggleBtn.textContent = '+';
+            }
+        }
+
+        // 折叠/展开章节
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const toggleBtn = section.querySelector('.toggle-btn');
+            section.classList.toggle('collapsed');
+            if (section.classList.contains('collapsed')) {
+                toggleBtn.textContent = '+';
+            } else {
+                toggleBtn.textContent = '−';
+            }
+        }
+
+        // 折叠/展开部门
+        function toggleSubDepartment(row) {
+            const nextRows = [];
+            let currentRow = row.nextElementSibling;
+            
+            while (currentRow && currentRow.classList.contains('sub-department')) {
+                nextRows.push(currentRow);
+                currentRow = currentRow.nextElementSibling;
+            }
+            
+            nextRows.forEach(r => r.classList.toggle('show'));
+        }
+    </script>
+</body>
+</html>
