@@ -115,6 +115,40 @@
             color: #3498db;
         }
 
+        /* 汇报信息样式 */
+        .report-info {
+            background-color: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-info-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+        }
+        
+        .report-info-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .report-info-value {
+            color: #34495e;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
         /* 目录样式 */
         .toc {
             background-color: #ecf0f1;
@@ -483,6 +517,22 @@
 
     <div class="container">
         <h1>灵活用工管理月报</h1>
+        
+        <!-- 汇报信息 -->
+        <div class="report-info">
+            <div class="report-info-item">
+                <span class="report-info-label">汇报周期：</span>
+                <span class="report-info-value">2025年10月-12月</span>
+            </div>
+            <div class="report-info-item">
+                <span class="report-info-label">汇报人：</span>
+                <span class="report-info-value">灵活用工管理团队</span>
+            </div>
+            <div class="report-info-item">
+                <span class="report-info-label">汇报时间：</span>
+                <span class="report-info-value">2025年12月13日</span>
+            </div>
+        </div>
 
         <!-- 目录 -->
         <div class="toc">
