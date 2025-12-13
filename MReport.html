@@ -1548,7 +1548,7 @@ function toggleSection(sectionId) {
     const content = section.querySelector('.section-content');
     const button = section.querySelector('.toggle-btn');
     
-    if (content.style.display === 'none' || content.style.display === '') {
+    if (content.style.display === 'none') {
         content.style.display = 'block';
         button.textContent = '−';
     } else {
