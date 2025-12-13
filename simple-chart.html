@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单图表测试</title>
+    <style>
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 800px;
+        }
+    </style>
+</head>
+<body>
+    <h1>简单图表测试</h1>
+    <div class="chart-container">
+        <canvas id="testChart"></canvas>
+    </div>
+
+    <script src="chart.umd.min.js"></script>
+    <script>
+        console.log('测试Chart.js加载:', typeof Chart);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成，开始初始化测试图表...');
+            
+            try {
+                const ctx = document.getElementById('testChart').getContext('2d');
+                console.log('获取canvas上下文:', ctx);
+                
+                const chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['红色', '蓝色', '黄色', '绿色', '紫色', '橙色'],
+                        datasets: [{
+                            label: '# 点击次数',
+                            data: [12, 19, 3, 5, 2, 3],
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.2)',
+                                'rgba(54, 162, 235, 0.2)',
+                                'rgba(255, 206, 86, 0.2)',
+                                'rgba(75, 192, 192, 0.2)',
+                                'rgba(153, 102, 255, 0.2)',
+                                'rgba(255, 159, 64, 0.2)'
+                            ],
+                            borderColor: [
+                                'rgba(255, 99, 132, 1)',
+                                'rgba(54, 162, 235, 1)',
+                                'rgba(255, 206, 86, 1)',
+                                'rgba(75, 192, 192, 1)',
+                                'rgba(153, 102, 255, 1)',
+                                'rgba(255, 159, 64, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+                
+                console.log('图表初始化成功:', chart);
+            } catch (error) {
+                console.error('图表初始化失败:', error);
+            }
+        });
+    </script>
+</body>
+</html>
